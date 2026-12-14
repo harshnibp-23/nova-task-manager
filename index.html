@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <title>NOVA — Productivity Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="cursor-glow" id="cursor-glow"></div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <a href="#" class="brand">
+      <span class="brand-icon">✳</span>
+      NOVA<span class="brand-dot">.</span>
+    </a>
+
+    <p class="side-label">WORKSPACE</p>
+
+    <nav class="navigation">
+      <button class="nav-item selected" data-filter="all">
+        <span>◈</span> All Tasks
+        <span class="nav-count" id="all-count">0</span>
+      </button>
+
+      <button class="nav-item" data-filter="active">
+        <span>◷</span> In Progress
+      </button>
+
+      <button class="nav-item" data-filter="done">
+        <span>✓</span> Completed
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        <span class="note-icon">✧</span>
+        <h3>Small steps.</h3>
+        <h3>Big dreams.</h3>
+        <p>Make every day count.</p>
+      </div>
+      <p class="version">NOVA • VERSION 1.0</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <span class="top-label">YOUR PERSONAL SPACE</span>
+        <p id="current-date">Loading date...</p>
+      </div>
+      <div class="top-right">
+        <span class="live-dot"></span>
+        <span>ALL CHANGES SAVED</span>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR JOURNEY STARTS HERE ✦</p>
+        <h1 id="greeting">Welcome back.</h1>
+        <p class="welcome-text">
+          A fresh day. A fresh opportunity. Let's make it meaningful.
+        </p>
+      </div>
+      <div class="hero-symbol">✳</div>
+    </section>
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-icon purple">◈</div>
+        <p>TOTAL TASKS</p>
+        <h2 id="total-count">0</h2>
+        <span>Your entire list</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon pink">◷</div>
+        <p>IN PROGRESS</p>
+        <h2 id="active-count">0</h2>
+        <span>Keep moving forward</span>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon green">✓</div>
+        <p>COMPLETED</p>
+        <h2 id="done-count">0</h2>
+        <span>Every win matters</span>
+      </article>
+
+    </section>
+
+    <section class="workspace">
+
+      <div class="task-panel">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STAY ORGANIZED</p>
+            <h2>My Tasks<span class="purple-text">.</span></h2>
+          </div>
+          <span class="task-badge" id="task-total">0 TASKS</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <input
+            id="task-input"
+            type="text"
+            maxlength="120"
+            placeholder="What would you like to accomplish?"
+            autocomplete="off"
+            required
+          >
+          <select id="priority" aria-label="Task priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <button type="submit" id="submit-btn">＋ Add</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="done">Done</button>
+          </div>
+          <button id="clear-done" class="clear-btn">Clear completed</button>
+        </div>
+
+        <div id="task-list" class="task-list"></div>
+
+        <div id="empty-state" class="empty-state">
+          <div>✧</div>
+          <h3>Your space is waiting.</h3>
+          <p>Add your first task and start something amazing.</p>
+        </div>
+
+      </div>
+
+      <aside class="progress-panel">
+        <p class="eyebrow">YOUR ACHIEVEMENTS</p>
+        <h2>Daily Progress</h2>
+
+        <div class="progress-circle" id="progress-circle">
+          <div class="circle-inner">
+            <strong id="percentage">0%</strong>
+            <span>COMPLETED</span>
+          </div>
+        </div>
+
+        <p class="progress-message" id="progress-message">
+          Your journey starts with one task.
+        </p>
+
+        <div class="mini-stats">
+          <div>
+            <span>Remaining</span>
+            <strong id="remaining">0</strong>
+          </div>
+          <div>
+            <span>Finished</span>
+            <strong id="finished">0</strong>
+          </div>
+        </div>
+
+        <div class="motivation">
+          <span>✦ DAILY REMINDER</span>
+          <p>"Progress, not perfection."</p>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <footer>
+      <span>✳ NOVA</span>
+      <p>Designed for focus. Built for possibilities.</p>
+      <span>MAKE IT HAPPEN ✦</span>
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
